@@ -15,3 +15,4 @@ This is a stub. Check every row against the final manuscript before release.
 | Cap audit, cluster bootstrap, label audit, stratified re-analysis | `app/experiments_v2/results/{cap_audit_run4,cluster_bootstrap_run4,label_audit_run4,stratified_reanalysis_run4}/` | the script of the same name in `app/experiments_v2/` |
 | Sealed PickleBall half | `app/experiments_v2/results/final_colab/pickleball_*_sealed*.json` | stored only |
 | Invariance on 1,391 inert pairs and the five-axis adaptive table | not released (withheld attack tooling) | not reproducible from this repository |
+| Score-guided evasion search (Table S14) | `verdicts/adaptive/evasion_trajectory_logs.json` (+ `evasion_summary.json`, `evasion_by_seed.json`) | counts are a function of the released log; variant generator withheld |

@@ -1,0 +1,218 @@
+{
+  "corpus": "synthetic-self",
+  "threshold": 0.5,
+  "fingerprint": {
+    "SP-RF/A1b_Padding": {
+      "corpus": "synthetic-self",
+      "attack_class": "A1b_Padding",
+      "detector": "SP-RF",
+      "folds": 5,
+      "model_seed": 42,
+      "pop_size": 10,
+      "max_gen": 10,
+      "max_queries_per_trajectory": 100,
+      "n_files": 30,
+      "search_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "threshold": 0.5,
+      "source_sha256": "7e9bf814d2dab32c5fe4893cce5edb25f8354c18746bd4285ed30e95e401cb7a"
+    },
+    "FUSE/A1b_Padding": {
+      "corpus": "synthetic-self",
+      "attack_class": "A1b_Padding",
+      "detector": "FUSE",
+      "folds": 5,
+      "model_seed": 42,
+      "pop_size": 10,
+      "max_gen": 10,
+      "max_queries_per_trajectory": 100,
+      "n_files": 30,
+      "search_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "threshold": 0.5,
+      "source_sha256": "7e9bf814d2dab32c5fe4893cce5edb25f8354c18746bd4285ed30e95e401cb7a"
+    },
+    "FUSE-INV/A1b_Padding": {
+      "corpus": "synthetic-self",
+      "attack_class": "A1b_Padding",
+      "detector": "FUSE-INV",
+      "folds": 5,
+      "model_seed": 42,
+      "pop_size": 10,
+      "max_gen": 10,
+      "max_queries_per_trajectory": 100,
+      "n_files": 30,
+      "search_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "threshold": 0.5,
+      "source_sha256": "7e9bf814d2dab32c5fe4893cce5edb25f8354c18746bd4285ed30e95e401cb7a"
+    },
+    "SP-RF/A3_LiveCall": {
+      "corpus": "synthetic-self",
+      "attack_class": "A3_LiveCall",
+      "detector": "SP-RF",
+      "folds": 5,
+      "model_seed": 42,
+      "pop_size": 10,
+      "max_gen": 10,
+      "max_queries_per_trajectory": 100,
+      "n_files": 30,
+      "search_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "threshold": 0.5,
+      "source_sha256": "7e9bf814d2dab32c5fe4893cce5edb25f8354c18746bd4285ed30e95e401cb7a"
+    },
+    "FUSE/A3_LiveCall": {
+      "corpus": "synthetic-self",
+      "attack_class": "A3_LiveCall",
+      "detector": "FUSE",
+      "folds": 5,
+      "model_seed": 42,
+      "pop_size": 10,
+      "max_gen": 10,
+      "max_queries_per_trajectory": 100,
+      "n_files": 30,
+      "search_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "threshold": 0.5,
+      "source_sha256": "7e9bf814d2dab32c5fe4893cce5edb25f8354c18746bd4285ed30e95e401cb7a"
+    },
+    "FUSE-INV/A3_LiveCall": {
+      "corpus": "synthetic-self",
+      "attack_class": "A3_LiveCall",
+      "detector": "FUSE-INV",
+      "folds": 5,
+      "model_seed": 42,
+      "pop_size": 10,
+      "max_gen": 10,
+      "max_queries_per_trajectory": 100,
+      "n_files": 30,
+      "search_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "threshold": 0.5,
+      "source_sha256": "7e9bf814d2dab32c5fe4893cce5edb25f8354c18746bd4285ed30e95e401cb7a"
+    }
+  },
+  "cells": [
+    {
+      "attack_class": "A1b_Padding",
+      "detector": "FUSE",
+      "n_trajectories": 150,
+      "n_evaded": 122,
+      "evasion_rate": 0.8133,
+      "wilson95": [
+        0.7434,
+        0.8676
+      ],
+      "n_payload_broken": 0,
+      "n_clean_missed": 0,
+      "mean_final_score": 0.4186,
+      "mean_queries": 57.93
+    },
+    {
+      "attack_class": "A1b_Padding",
+      "detector": "FUSE-INV",
+      "n_trajectories": 150,
+      "n_evaded": 0,
+      "evasion_rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.025
+      ],
+      "n_payload_broken": 0,
+      "n_clean_missed": 0,
+      "mean_final_score": 1.0,
+      "mean_queries": 100.0
+    },
+    {
+      "attack_class": "A1b_Padding",
+      "detector": "SP-RF",
+      "n_trajectories": 150,
+      "n_evaded": 149,
+      "evasion_rate": 0.9933,
+      "wilson95": [
+        0.9632,
+        0.9988
+      ],
+      "n_payload_broken": 0,
+      "n_clean_missed": 0,
+      "mean_final_score": 0.312,
+      "mean_queries": 41.87
+    },
+    {
+      "attack_class": "A3_LiveCall",
+      "detector": "FUSE",
+      "n_trajectories": 150,
+      "n_evaded": 0,
+      "evasion_rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.025
+      ],
+      "n_payload_broken": 0,
+      "n_clean_missed": 0,
+      "mean_final_score": 0.7998,
+      "mean_queries": 100.0
+    },
+    {
+      "attack_class": "A3_LiveCall",
+      "detector": "FUSE-INV",
+      "n_trajectories": 150,
+      "n_evaded": 150,
+      "evasion_rate": 1.0,
+      "wilson95": [
+        0.975,
+        1.0
+      ],
+      "n_payload_broken": 0,
+      "n_clean_missed": 0,
+      "mean_final_score": 0.4092,
+      "mean_queries": 12.0
+    },
+    {
+      "attack_class": "A3_LiveCall",
+      "detector": "SP-RF",
+      "n_trajectories": 150,
+      "n_evaded": 0,
+      "evasion_rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.025
+      ],
+      "n_payload_broken": 0,
+      "n_clean_missed": 0,
+      "mean_final_score": 0.7191,
+      "mean_queries": 100.0
+    }
+  ]
+}

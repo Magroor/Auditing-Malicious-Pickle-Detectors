@@ -1,0 +1,443 @@
+{
+  "corpus": "synthetic-self",
+  "threshold": 0.5,
+  "source": "evasion_trajectory_logs.json (900 raw per-trajectory records)",
+  "design": "30 sampled malicious files (27 distinct after exact de-duplication) x 5 search seeds = 150 trajectories per (detector, attack class)",
+  "constraints": {
+    "payload_preserved_all": true,
+    "clean_baseline_required": true,
+    "budget_queries": 100
+  },
+  "per_seed": {
+    "A1b_Padding": {
+      "FUSE": {
+        "seed0": {
+          "evaded": 30,
+          "n": 30,
+          "rate": 1.0,
+          "wilson95": [
+            0.8865,
+            1.0
+          ],
+          "mean_queries": 39.0,
+          "mean_final_score": 0.3217
+        },
+        "seed1": {
+          "evaded": 22,
+          "n": 30,
+          "rate": 0.7333,
+          "wilson95": [
+            0.5555,
+            0.8582
+          ],
+          "mean_queries": 63.33,
+          "mean_final_score": 0.4587
+        },
+        "seed2": {
+          "evaded": 29,
+          "n": 30,
+          "rate": 0.9667,
+          "wilson95": [
+            0.8333,
+            0.9941
+          ],
+          "mean_queries": 45.0,
+          "mean_final_score": 0.3396
+        },
+        "seed3": {
+          "evaded": 22,
+          "n": 30,
+          "rate": 0.7333,
+          "wilson95": [
+            0.5555,
+            0.8582
+          ],
+          "mean_queries": 72.67,
+          "mean_final_score": 0.4608
+        },
+        "seed4": {
+          "evaded": 19,
+          "n": 30,
+          "rate": 0.6333,
+          "wilson95": [
+            0.4551,
+            0.7813
+          ],
+          "mean_queries": 69.67,
+          "mean_final_score": 0.5124
+        }
+      },
+      "FUSE-INV": {
+        "seed0": {
+          "evaded": 0,
+          "n": 30,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1135
+          ],
+          "mean_queries": 100.0,
+          "mean_final_score": 1.0
+        },
+        "seed1": {
+          "evaded": 0,
+          "n": 30,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1135
+          ],
+          "mean_queries": 100.0,
+          "mean_final_score": 1.0
+        },
+        "seed2": {
+          "evaded": 0,
+          "n": 30,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1135
+          ],
+          "mean_queries": 100.0,
+          "mean_final_score": 1.0
+        },
+        "seed3": {
+          "evaded": 0,
+          "n": 30,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1135
+          ],
+          "mean_queries": 100.0,
+          "mean_final_score": 1.0
+        },
+        "seed4": {
+          "evaded": 0,
+          "n": 30,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1135
+          ],
+          "mean_queries": 100.0,
+          "mean_final_score": 1.0
+        }
+      },
+      "SP-RF": {
+        "seed0": {
+          "evaded": 30,
+          "n": 30,
+          "rate": 1.0,
+          "wilson95": [
+            0.8865,
+            1.0
+          ],
+          "mean_queries": 30.0,
+          "mean_final_score": 0.3553
+        },
+        "seed1": {
+          "evaded": 30,
+          "n": 30,
+          "rate": 1.0,
+          "wilson95": [
+            0.8865,
+            1.0
+          ],
+          "mean_queries": 43.33,
+          "mean_final_score": 0.283
+        },
+        "seed2": {
+          "evaded": 29,
+          "n": 30,
+          "rate": 0.9667,
+          "wilson95": [
+            0.8333,
+            0.9941
+          ],
+          "mean_queries": 47.33,
+          "mean_final_score": 0.335
+        },
+        "seed3": {
+          "evaded": 30,
+          "n": 30,
+          "rate": 1.0,
+          "wilson95": [
+            0.8865,
+            1.0
+          ],
+          "mean_queries": 45.0,
+          "mean_final_score": 0.284
+        },
+        "seed4": {
+          "evaded": 30,
+          "n": 30,
+          "rate": 1.0,
+          "wilson95": [
+            0.8865,
+            1.0
+          ],
+          "mean_queries": 43.67,
+          "mean_final_score": 0.3027
+        }
+      }
+    },
+    "A3_LiveCall": {
+      "FUSE": {
+        "seed0": {
+          "evaded": 0,
+          "n": 30,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1135
+          ],
+          "mean_queries": 100.0,
+          "mean_final_score": 0.7998
+        },
+        "seed1": {
+          "evaded": 0,
+          "n": 30,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1135
+          ],
+          "mean_queries": 100.0,
+          "mean_final_score": 0.7998
+        },
+        "seed2": {
+          "evaded": 0,
+          "n": 30,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1135
+          ],
+          "mean_queries": 100.0,
+          "mean_final_score": 0.7998
+        },
+        "seed3": {
+          "evaded": 0,
+          "n": 30,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1135
+          ],
+          "mean_queries": 100.0,
+          "mean_final_score": 0.7998
+        },
+        "seed4": {
+          "evaded": 0,
+          "n": 30,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1135
+          ],
+          "mean_queries": 100.0,
+          "mean_final_score": 0.7998
+        }
+      },
+      "FUSE-INV": {
+        "seed0": {
+          "evaded": 30,
+          "n": 30,
+          "rate": 1.0,
+          "wilson95": [
+            0.8865,
+            1.0
+          ],
+          "mean_queries": 12.0,
+          "mean_final_score": 0.402
+        },
+        "seed1": {
+          "evaded": 30,
+          "n": 30,
+          "rate": 1.0,
+          "wilson95": [
+            0.8865,
+            1.0
+          ],
+          "mean_queries": 12.0,
+          "mean_final_score": 0.402
+        },
+        "seed2": {
+          "evaded": 30,
+          "n": 30,
+          "rate": 1.0,
+          "wilson95": [
+            0.8865,
+            1.0
+          ],
+          "mean_queries": 12.0,
+          "mean_final_score": 0.438
+        },
+        "seed3": {
+          "evaded": 30,
+          "n": 30,
+          "rate": 1.0,
+          "wilson95": [
+            0.8865,
+            1.0
+          ],
+          "mean_queries": 12.0,
+          "mean_final_score": 0.402
+        },
+        "seed4": {
+          "evaded": 30,
+          "n": 30,
+          "rate": 1.0,
+          "wilson95": [
+            0.8865,
+            1.0
+          ],
+          "mean_queries": 12.0,
+          "mean_final_score": 0.402
+        }
+      },
+      "SP-RF": {
+        "seed0": {
+          "evaded": 0,
+          "n": 30,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1135
+          ],
+          "mean_queries": 100.0,
+          "mean_final_score": 0.72
+        },
+        "seed1": {
+          "evaded": 0,
+          "n": 30,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1135
+          ],
+          "mean_queries": 100.0,
+          "mean_final_score": 0.7187
+        },
+        "seed2": {
+          "evaded": 0,
+          "n": 30,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1135
+          ],
+          "mean_queries": 100.0,
+          "mean_final_score": 0.72
+        },
+        "seed3": {
+          "evaded": 0,
+          "n": 30,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1135
+          ],
+          "mean_queries": 100.0,
+          "mean_final_score": 0.7183
+        },
+        "seed4": {
+          "evaded": 0,
+          "n": 30,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.1135
+          ],
+          "mean_queries": 100.0,
+          "mean_final_score": 0.7187
+        }
+      }
+    }
+  },
+  "aggregate": {
+    "A1b_Padding": {
+      "FUSE": {
+        "evaded": 122,
+        "n": 150,
+        "rate": 0.8133,
+        "wilson95": [
+          0.7434,
+          0.8676
+        ],
+        "files": 27,
+        "sampled_index_slots": 30,
+        "mean_queries": 57.93,
+        "mean_final_score": 0.4186
+      },
+      "FUSE-INV": {
+        "evaded": 0,
+        "n": 150,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.025
+        ],
+        "files": 27,
+        "sampled_index_slots": 30,
+        "mean_queries": 100.0,
+        "mean_final_score": 1.0
+      },
+      "SP-RF": {
+        "evaded": 149,
+        "n": 150,
+        "rate": 0.9933,
+        "wilson95": [
+          0.9632,
+          0.9988
+        ],
+        "files": 27,
+        "sampled_index_slots": 30,
+        "mean_queries": 41.87,
+        "mean_final_score": 0.312
+      }
+    },
+    "A3_LiveCall": {
+      "FUSE": {
+        "evaded": 0,
+        "n": 150,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.025
+        ],
+        "files": 27,
+        "sampled_index_slots": 30,
+        "mean_queries": 100.0,
+        "mean_final_score": 0.7998
+      },
+      "FUSE-INV": {
+        "evaded": 150,
+        "n": 150,
+        "rate": 1.0,
+        "wilson95": [
+          0.975,
+          1.0
+        ],
+        "files": 27,
+        "sampled_index_slots": 30,
+        "mean_queries": 12.0,
+        "mean_final_score": 0.4092
+      },
+      "SP-RF": {
+        "evaded": 0,
+        "n": 150,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.025
+        ],
+        "files": 27,
+        "sampled_index_slots": 30,
+        "mean_queries": 100.0,
+        "mean_final_score": 0.7191
+      }
+    }
+  }
+}

@@ -53,6 +53,13 @@ live in the user site directory, run without `-I`.
   `verdicts/adaptive/results.json`). The records hold hashes, axes, budgets and scores only, no file bytes.
   `python -I harness/matched_operating_point.py` recomputes the exploratory matched-operating-point table
   (supplement Table S12) from the same records.
+- **The score-guided evasion search (supplement Section S-O.3, Table S14) is released as its per-trajectory
+  log.** `verdicts/adaptive/evasion_trajectory_logs.json` (SHA-256 `ab52a7454040d24b...`) holds 900 records,
+  each with the base and evaded file hash, the detector, axis, search seed, fold, clean and final score,
+  queries used and the payload flag, and no file bytes. Every count in Table S14 and in
+  `verdicts/adaptive/evasion_summary.json`, `evasion_by_seed.json` and `EVASION_BY_DETECTOR_AND_SEED.md` is a
+  function of that log. The run that produced it used a search script of SHA-256 `7e9bf814d2dab32c...`; an
+  earlier script with an out-of-fold fold split is discarded and not reported.
   Generating new variants needs the attack tooling, which is withheld (see Ethics) and available in
   confidence to the editor, reviewers and verified researchers on request.
 - **The insertion-invariance pairs on real files** are reported in the paper. Their generator is withheld
