@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_MODEL = os.path.join(os.path.dirname(HERE), "models", "detector.joblib")
 
 # A container can hold more than one pickle. features.unwrap deliberately returns a
-# single stream, because every experiment in the thesis scores one stream per file,
+# single stream, because every experiment in this study scores one stream per file,
 # so the scanner walks the remaining members here instead. Without this a benign
 # data.pkl sitting beside a malicious second pickle reads as clean, since the second
 # member is never parsed at all. The two ceilings below bound the walk, so a hostile

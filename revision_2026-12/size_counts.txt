@@ -1,0 +1,12 @@
+n_uniq 886
+(0, 'other', 'gt4k') 38
+(0, 'pickle', 'gt4k') 62
+(0, 'pickle', 'le4k') 1
+(0, 'zip', 'gt4k') 384
+(0, 'zip', 'le4k') 72
+(1, 'other', 'gt4k') 3
+(1, 'other', 'le4k') 6
+(1, 'pickle', 'gt4k') 35
+(1, 'pickle', 'le4k') 236
+(1, 'zip', 'gt4k') 11
+(1, 'zip', 'le4k') 38

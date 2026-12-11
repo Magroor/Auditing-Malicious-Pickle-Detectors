@@ -4,7 +4,7 @@ Code, manifests and per-file verdicts for
 
 > Muhammad Aun, Sajid Majeed, Muhammad Majid Adeel, Nibras Ahmad and M Arslan Saleem Sandila.
 > *Auditing Malicious-Pickle Detectors: Benchmark Contamination, External False Positives and a Provably
-> Invariant Canonical Form.* Journal of Information Security and Applications, under review.
+> Invariant Canonical Form.* Manuscript under review.
 > Archive DOI (all versions, resolves to the latest): [10.5281/zenodo.23509581](https://doi.org/10.5281/zenodo.23509581).
 > Version 1.0.0: [10.5281/zenodo.23509582](https://doi.org/10.5281/zenodo.23509582). See `CITATION.cff`.
 
@@ -33,7 +33,7 @@ live in the user site directory, run without `-I`.
 | Experiment | Recomputed from | Paper content |
 |---|---|---|
 | `dev` | `app/experiments_v2/results/fuse/v2/` | First development run: 747 files, repetition 0 of 5x5 grouped CV. F1 per detector, FUSE minus SP-RF (+0.0062, p = 0.61), non-inferiority with Holm correction. Exploratory. |
-| `locked_test` | `app/experiments_v2/results/final/` | The single locked-test run on 139 files (manifest `1aaa27a4...`): F1, Wilson intervals, non-inferiority, McNemar. |
+| `locked_test` | `app/experiments_v2/results/final/` | The first locked-test scoring on 139 files (manifest `1aaa27a4...`): F1, Wilson intervals, non-inferiority, McNemar. |
 | `section14` | `app/experiments_v2/results/fuse/v2/` | Metadata-hard subset and three-way verdict (verified / unverified). |
 | `external` | `verdicts/external/` | False alarms of each detector on the 166 official checkpoints with Wilson intervals and the exact McNemar test (FUSE 159/166, SP-RF 136, SP-CB 110). |
 
@@ -44,9 +44,10 @@ live in the user site directory, run without `-I`.
   and the saved verdicts are the evidence.
 - **Development runs.** `reproduce.py dev` recomputes the first run (FUSE F1 0.9551), the one the adoption
   decision used. The result files of both runs the paper cites are in `verdicts/dev/first_run/` and
-  `verdicts/dev/second_run/` (FUSE 0.9739, SP-RF 0.9467). `verdicts/dev/fuse_dev_results.json` is a later
-  recomputation on the second run's feature cache, which agrees with the second run to within one SP-RF
-  verdict (0.9469).
+  `verdicts/dev/second_run/` (FUSE 0.9739, SP-RF 0.9467). `verdicts/dev/fuse_dev_results.json` and
+  `verdicts/dev/fuse_cv_rep*.json` come from a repeat of the second run on 9 October 2026, with the same
+  features in another file order. In repetition 0 its counts for FUSE, FUSE-C, FUSE-INV, SP-CB and META equal
+  those of the second run, and SP-RF gives 0.9469 against 0.9467. The paper cites the second run.
 - **The five-axis adaptive study is reproduced from its released per-variant records, not regenerated.**
   `python -I harness/adaptive_stats.py --records verdicts/adaptive/records.jsonl --out results.json`
   recomputes the adaptive detection-rate and benign-FPR tables exactly (it matches
@@ -94,6 +95,20 @@ live in the user site directory, run without `-I`.
 
 `NUMBERS.md` maps each main paper table to its result file.
 
+## Files added for the revision of December 2026
+
+`revision_2026-12/` holds numbers-only extracts of stored results, short scripts and their outputs behind the
+numbers that the revised paper adds: scanner outcomes on the development files, bare-pickle and file-size counts,
+the 886-file head-to-head record, the first 888-file head-to-head record, a comparison of the two scorings of the
+locked test, the metadata baseline of the internal audit of 4 October 2026, the threshold calibration on
+held-out architecture families, the subset H result of the second development run, the per-file verdicts of a
+repeat scoring of the official checkpoints on 10 October 2026 and a comparison of the control run of the read-cap
+experiment with both development runs. Its subfolder `within_fold_auc/` holds the plan, check rules, scripts,
+check reports and result of the within-fold cross-source AUC, computed post hoc. The README of the folder gives the
+source hash and extract rule of each extract and the command of each script. Only the scripts of
+`within_fold_auc/` refit detectors, from cached features that are not released. Nothing else in the folder is
+retrained or scored.
+
 ## Layout
 
 ```
@@ -103,6 +118,7 @@ app/experiments_v2/           FUSE, SafePickle and META evaluation, three-way ve
 app/experiments_v2/data/      SHA-256 manifests and URL lists (dev reference, PickleBall sealed half, official checkpoints)
 app/experiments_v2/results/   saved per-file predictions and run summaries
 harness/                      statistics for the adaptive study, recomputed from released records
+revision_2026-12/             numbers-only extracts, scripts and outputs behind the numbers added in the revision
 verdicts/  manifests/  file_meta.json  logs/  protocol/    released result files, seals and the analysis plan
 ```
 
@@ -120,7 +136,24 @@ verdicts/  manifests/  file_meta.json  logs/  protocol/    released result files
 - External malicious files: the MalHug collection (Zenodo record 13850049); the seal is
   `manifests/external_malicious_seal.json`.
 
-Library versions of the original runs are in `manifests/run_info.json`.
+## Library versions
+
+`requirements.txt` pins scikit-learn 1.6.1, XGBoost 3.4.1, CatBoost 1.2.10 and NumPy 2.1.3 at the versions in
+`manifests/run_info.json`. Only the sessions that ran the cross-validation script wrote a run record. The other
+sessions, among them both FUSE development runs, both locked scorings, the 886-file head-to-head and the scoring
+of the external checkpoints, wrote no record of their own (Section S-K.3 of the supplement). `requirements.txt`
+pins PyTorch 2.11.0, the version in every other stored run record (two CPU builds and one CUDA build), while
+`run_info.json` gives 2.9.0+cpu. On Linux and Windows the extra package index named in the file installs the CPU
+build, and macOS wheels carry no build tag. picklescan 1.0.5 and fickling 0.1.12 are the versions that the stored
+scanner run recorded. No run recorded a ModelScan version. ModelScan flags no file in the stored real-corpus
+head-to-head runs on 888 and 886 files. Its wrapper returns "not flagged" on any exception, a missing package
+included, and in the 886-file session ModelScan could not be imported on any of the 747 development files
+(`revision_2026-12/scanner_outcomes_dev747.json`). The zero ModelScan rows of these head-to-head runs are therefore
+treated as a tool failure, not a result (`revision_2026-12/README.md`). An earlier run on all 1,008 files, which
+the paper does not report, did run ModelScan. The
+file pins ModelScan 0.8.8, its latest release on PyPI on 5 December 2026, for Python below 3.13 only, and no record
+ties that version to the synthetic runs. XGBoost 3.4.1 needs Python 3.12 or later, so every pin installs on Python
+3.12 only, and on Python 3.13 the file skips ModelScan. The pins were not tested together in a fresh environment.
 
 ## Ethics
 

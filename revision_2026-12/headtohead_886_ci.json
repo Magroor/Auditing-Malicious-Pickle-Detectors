@@ -1,0 +1,58 @@
+{
+ "purpose": "Numbers-only extract of the paired tests of the 886-file head-to-head",
+ "status": "exploratory, no Holm correction",
+ "source_sha256": "259b8e4b5dedb624c746759b25f60679e5d97a44c6118b96a57ba88f1c290bb9",
+ "extract_rule": "The four contrasts and the bundle hash, unchanged. The method below restates the note of the source.",
+ "method": "Paired stratified bootstrap of the F1 difference (10,000 resamples, seed 0) and the exact McNemar test on the paired verdicts, computed after the run from the per-file out-of-fold scores in headtohead_886.json, on all 886 unique files. The ensemble flags a file when the mean of the CNNv2 and SafePickle-CB scores is at least 0.5. The protocol row of 2026-10-04, item (b), logged before the run, names this ensemble as the only head-to-head comparison reported as a candidate result, with a paired bootstrap interval, exploratory.",
+ "bundle_sha256": "3ed42b735678d4d5283a33d20f87b16cb7e9a703ddae6d74a179e72c03868f58",
+ "contrasts": {
+  "ENS@0.5 - SP-CB@0.5": {
+   "delta_f1": 0.0086,
+   "ci95": [
+    -0.0024,
+    0.0201
+   ],
+   "mcnemar": {
+    "a_right_b_wrong": 9,
+    "a_wrong_b_right": 4,
+    "p_exact": 0.2668
+   }
+  },
+  "ENS@0.5 - SP-RF@0.5": {
+   "delta_f1": 0.0101,
+   "ci95": [
+    -0.001,
+    0.0219
+   ],
+   "mcnemar": {
+    "a_right_b_wrong": 10,
+    "a_wrong_b_right": 4,
+    "p_exact": 0.1796
+   }
+  },
+  "ENS@0.5 - CNNv2@0.5": {
+   "delta_f1": 0.0065,
+   "ci95": [
+    0.0016,
+    0.0133
+   ],
+   "mcnemar": {
+    "a_right_b_wrong": 4,
+    "a_wrong_b_right": 0,
+    "p_exact": 0.125
+   }
+  },
+  "CNNv2@0.5 - SP-CB@0.5": {
+   "delta_f1": 0.0021,
+   "ci95": [
+    -0.0108,
+    0.0152
+   ],
+   "mcnemar": {
+    "a_right_b_wrong": 9,
+    "a_wrong_b_right": 8,
+    "p_exact": 1.0
+   }
+  }
+ }
+}

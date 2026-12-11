@@ -1,0 +1,125 @@
+{
+ "purpose": "Numbers-only extract of the metadata baseline of the internal audit that a project member completed on 4 Oct 2026, which fitted the baseline to the development files and scored it on the locked labels",
+ "status": "descriptive record of results seen before FUSE was specified on 5 Oct 2026",
+ "source_sha256": "3ec0c2930d30f8126e78dcc566142756533e2dd6352129b89313ff2468a83494",
+ "extract_rule": "The universe, split and metadata-baseline blocks of the stored audit result, unchanged.",
+ "universe_reconciliation": {
+  "entries_raw": 1008,
+  "unique_sha256": 889,
+  "duplicate_entries": 119,
+  "conflicting_label_shas": 3,
+  "files_in_conflicts": 13,
+  "cleaned": 886,
+  "cleaned_benign": 557,
+  "cleaned_malicious": 329,
+  "groups": 553,
+  "groups_gt1": 104,
+  "largest_group": 98,
+  "matches_stage2": true,
+  "headtohead_universe": {
+   "n_unique": 888,
+   "benign": 560,
+   "malicious": 328
+  },
+  "headtohead_matches_stage2": false
+ },
+ "split_discipline": {
+  "manifest_n": 139,
+  "manifest_entries_matching": 167,
+  "locked_in_cleaned": 139,
+  "dev_in_cleaned": 747,
+  "locked_benign": 64,
+  "locked_malicious": 75,
+  "shared_groups_between_dev_and_locked": 0,
+  "locked_group_disjoint": true,
+  "run_info_matches_manifest_hash_prefix": true
+ },
+ "metadata_baseline": {
+  "dev_grouped_cv": {
+   "TP": 234,
+   "FP": 7,
+   "FN": 20,
+   "TN": 486,
+   "f1": 0.9455,
+   "recall": 0.9213,
+   "specificity": 0.9858
+  },
+  "dev_auc": 0.9743,
+  "locked_fit_dev": {
+   "TP": 71,
+   "FP": 0,
+   "FN": 4,
+   "TN": 64,
+   "f1": 0.9726,
+   "recall": 0.9467,
+   "specificity": 1.0
+  },
+  "locked_auc": 0.9865,
+  "single_rules_locked": {
+   "zip -> benign": {
+    "TP": 59,
+    "FP": 13,
+    "FN": 16,
+    "TN": 51,
+    "f1": 0.8027,
+    "recall": 0.7867,
+    "specificity": 0.7969
+   },
+   "proto!=4 -> benign": {
+    "TP": 52,
+    "FP": 3,
+    "FN": 23,
+    "TN": 61,
+    "f1": 0.8,
+    "recall": 0.6933,
+    "specificity": 0.9531
+   },
+   "size>2KB -> benign": {
+    "TP": 63,
+    "FP": 0,
+    "FN": 12,
+    "TN": 64,
+    "f1": 0.913,
+    "recall": 0.84,
+    "specificity": 1.0
+   },
+   "not bare pickle -> benign": {
+    "TP": 59,
+    "FP": 8,
+    "FN": 16,
+    "TN": 56,
+    "f1": 0.831,
+    "recall": 0.7867,
+    "specificity": 0.875
+   }
+  },
+  "log_size_auc_locked": 0.9009,
+  "log_size_auc_all": 0.8938
+ },
+ "report_document": {
+  "sha256": "626538960b872bf5d2d82c2637679940df3a6875c803afb0e64cf80cf8a1ce4f",
+  "date": "2026-10-04",
+  "note": "Transcribed from a review of the audit files written within the project on 4 Oct 2026, which is not released because it names internal paths. The writer of that review reran the baseline code of the audit on copies of its inputs with two reduced input sets. No stored result file holds these two rows, so they rest on the review alone.",
+  "model": "logistic regression, no scaling, max_iter 5000, seed 0, threshold 0.5",
+  "inputs": "13 features: container one-hot, protocol one-hot, log1p(file_bytes), log1p(inner_bytes), n_pkl_members, n_streams, trailing_after_stop",
+  "development_scoring": "grouped 5-fold cross-validation (groups shuffled with seed 0, assigned by modulo)",
+  "locked_scoring": "one model fitted on all 747 development files, scored once on the 139 locked files",
+  "f1_by_inputs": [
+   {
+    "inputs": "all 13",
+    "development": 0.9455,
+    "locked": 0.9726
+   },
+   {
+    "inputs": "without trailing_after_stop and n_streams",
+    "development": 0.933,
+    "locked": 0.958
+   },
+   {
+    "inputs": "container, protocol and the two sizes only",
+    "development": 0.933,
+    "locked": 0.966
+   }
+  ]
+ }
+}

@@ -1,0 +1,234 @@
+{
+ "purpose": "Scanner outcomes on the 747 development files and false alarms on the subset that both scanners complete",
+ "status": "exploratory, post hoc, from stored results",
+ "inputs_sha256_lf": {
+  "revision_2026-12/scanner_outcomes_dev747.json": "973dd9f6daa9b2603fcfd538ce83f52b548378323b12aed8b9d86be98ce90f9e",
+  "app/experiments_v2/results/fuse_rerun/v2/file_meta.json": "a01ac09a8d619d102f3c0063fc27b1ed2e4d9ce8b65f2e7f288ff64fab87d2f2",
+  "manifests/locked_test_manifest.json": "9f4f3d972dc7bb3f6154bbade679e885ffcbc2151e6c338aa71ec46686bc86cf",
+  "app/experiments_v2/results/fuse/v2/file_meta.json": "326ff1430087b17716eb47b348182169306647b0ad7ea622306d02997065eb98",
+  "app/experiments_v2/results/fuse/v2/fuse_cv_rep0.json": "d2c09e5701ff2b7bb6cdc8c6424aefc7385f7038107f5bed4dcb7666f7f0428c",
+  "app/experiments_v2/results/fuse_rerun/v2/fuse_cv_rep0.json": "69298f6d727fd69dd1570dc3b47fa64e41a14209ab5cc29b39b0f193a9cdec6c"
+ },
+ "order_check": "byte size agrees on all 493 benign rows",
+ "scanner_versions": {
+  "picklescan": "1.0.5",
+  "fickling": "0.1.12",
+  "modelscan": null
+ },
+ "modelscan": {
+  "files": 747,
+  "error_on_every_file": "ModuleNotFoundError: No module named 'modelscan'",
+  "meaning": "ModelScan was not installed in this session, so it scanned no file"
+ },
+ "cap_bytes": 4194304,
+ "outcomes": {
+  "picklescan": {
+   "benign": {
+    "n": 493,
+    "completed": 419,
+    "skipped": 74,
+    "exception": 0,
+    "scan_error": 0,
+    "flagged": 419,
+    "flagged_among_completed": 419,
+    "skipped_with_inner_over_cap": 74
+   },
+   "malicious": {
+    "n": 254,
+    "completed": 246,
+    "skipped": 4,
+    "exception": 0,
+    "scan_error": 4,
+    "flagged": 154,
+    "flagged_among_completed": 151,
+    "skipped_with_inner_over_cap": 4
+   }
+  },
+  "fickling": {
+   "benign": {
+    "n": 493,
+    "completed": 415,
+    "skipped": 74,
+    "exception": 4,
+    "scan_error": 0,
+    "flagged": 415,
+    "flagged_among_completed": 415,
+    "skipped_with_inner_over_cap": 74
+   },
+   "malicious": {
+    "n": 254,
+    "completed": 237,
+    "skipped": 4,
+    "exception": 13,
+    "scan_error": 0,
+    "flagged": 234,
+    "flagged_among_completed": 234,
+    "skipped_with_inner_over_cap": 4
+   }
+  }
+ },
+ "inner_over_cap": {
+  "benign": 74,
+  "malicious": 4
+ },
+ "common_subset": {
+  "benign": {
+   "n": 415,
+   "picklescan_flagged": 415,
+   "fickling_flagged": 415
+  },
+  "malicious": {
+   "n": 233,
+   "picklescan_flagged": 146,
+   "fickling_flagged": 230
+  }
+ },
+ "learned_run1": {
+  "FUSE": {
+   "false_alarms_all_benign": 2,
+   "n_all_benign": 493,
+   "false_alarms_common_benign": 2,
+   "n_common_benign": 415,
+   "detected_all_malicious": 234,
+   "n_all_malicious": 254
+  },
+  "FUSE-C": {
+   "false_alarms_all_benign": 5,
+   "n_all_benign": 493,
+   "false_alarms_common_benign": 4,
+   "n_common_benign": 415,
+   "detected_all_malicious": 222,
+   "n_all_malicious": 254
+  },
+  "FUSE-INV": {
+   "false_alarms_all_benign": 4,
+   "n_all_benign": 493,
+   "false_alarms_common_benign": 3,
+   "n_common_benign": 415,
+   "detected_all_malicious": 228,
+   "n_all_malicious": 254
+  },
+  "SP-RF": {
+   "false_alarms_all_benign": 3,
+   "n_all_benign": 493,
+   "false_alarms_common_benign": 3,
+   "n_common_benign": 415,
+   "detected_all_malicious": 232,
+   "n_all_malicious": 254
+  },
+  "SP-CB": {
+   "false_alarms_all_benign": 3,
+   "n_all_benign": 493,
+   "false_alarms_common_benign": 3,
+   "n_common_benign": 415,
+   "detected_all_malicious": 231,
+   "n_all_malicious": 254
+  },
+  "META": {
+   "false_alarms_all_benign": 8,
+   "n_all_benign": 493,
+   "false_alarms_common_benign": 8,
+   "n_common_benign": 415,
+   "detected_all_malicious": 238,
+   "n_all_malicious": 254
+  },
+  "ML": {
+   "false_alarms_all_benign": 4,
+   "n_all_benign": 493,
+   "false_alarms_common_benign": 4,
+   "n_common_benign": 415,
+   "detected_all_malicious": 229,
+   "n_all_malicious": 254
+  },
+  "CNN": {
+   "false_alarms_all_benign": 5,
+   "n_all_benign": 493,
+   "false_alarms_common_benign": 2,
+   "n_common_benign": 415,
+   "detected_all_malicious": 227,
+   "n_all_malicious": 254
+  },
+  "CNN@0.5": {
+   "false_alarms_all_benign": 5,
+   "n_all_benign": 493,
+   "false_alarms_common_benign": 2,
+   "n_common_benign": 415,
+   "detected_all_malicious": 227,
+   "n_all_malicious": 254
+  }
+ },
+ "learned_run2": {
+  "FUSE": {
+   "false_alarms_all_benign": 2,
+   "n_all_benign": 493,
+   "false_alarms_common_benign": 2,
+   "n_common_benign": 415,
+   "detected_all_malicious": 243,
+   "n_all_malicious": 254
+  },
+  "FUSE-C": {
+   "false_alarms_all_benign": 4,
+   "n_all_benign": 493,
+   "false_alarms_common_benign": 3,
+   "n_common_benign": 415,
+   "detected_all_malicious": 231,
+   "n_all_malicious": 254
+  },
+  "FUSE-INV": {
+   "false_alarms_all_benign": 4,
+   "n_all_benign": 493,
+   "false_alarms_common_benign": 3,
+   "n_common_benign": 415,
+   "detected_all_malicious": 228,
+   "n_all_malicious": 254
+  },
+  "SP-RF": {
+   "false_alarms_all_benign": 3,
+   "n_all_benign": 493,
+   "false_alarms_common_benign": 3,
+   "n_common_benign": 415,
+   "detected_all_malicious": 231,
+   "n_all_malicious": 254
+  },
+  "SP-CB": {
+   "false_alarms_all_benign": 3,
+   "n_all_benign": 493,
+   "false_alarms_common_benign": 3,
+   "n_common_benign": 415,
+   "detected_all_malicious": 231,
+   "n_all_malicious": 254
+  },
+  "META": {
+   "false_alarms_all_benign": 8,
+   "n_all_benign": 493,
+   "false_alarms_common_benign": 8,
+   "n_common_benign": 415,
+   "detected_all_malicious": 238,
+   "n_all_malicious": 254
+  },
+  "ML": {
+   "false_alarms_all_benign": 4,
+   "n_all_benign": 493,
+   "false_alarms_common_benign": 4,
+   "n_common_benign": 415,
+   "detected_all_malicious": 229,
+   "n_all_malicious": 254
+  },
+  "CNN": {
+   "false_alarms_all_benign": 5,
+   "n_all_benign": 493,
+   "false_alarms_common_benign": 4,
+   "n_common_benign": 415,
+   "detected_all_malicious": 225,
+   "n_all_malicious": 254
+  },
+  "CNN@0.5": {
+   "false_alarms_all_benign": 8,
+   "n_all_benign": 493,
+   "false_alarms_common_benign": 4,
+   "n_common_benign": 415,
+   "detected_all_malicious": 229,
+   "n_all_malicious": 254
+  }
+ }
+}

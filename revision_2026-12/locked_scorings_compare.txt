@@ -1,0 +1,54 @@
+input app/experiments_v2/results/final/final_locked_results.json sha256 a7fa8485c8eb57361a69d2f67b2256396864053d54c9ca661b2afbb340d0dd3a
+input app/experiments_v2/results/final/final_locked_results_second_run_1218.json sha256 a02b678dbbf38b069d543dad061f4d25d120fb36b11fd7b1b6841b5b865e5f19
+locked manifest 1aaa27a48abab0a0, 139 files in both scorings
+detector     verdicts changed  F1 first  F1 second   change  AUC first  AUC second   change
+ML                          3    0.9589     0.9510  -0.0079     0.9792      0.9788  -0.0004
+CNN                         1    0.9589     0.9524  -0.0065     0.9629      0.9656  +0.0027
+CNN@0.5                     0    0.9524     0.9524  +0.0000     0.9629      0.9656  +0.0027
+SP-style                    0    0.9333     0.9333  +0.0000     0.9804      0.9805  +0.0001
+SP-RF                       0    0.9726     0.9726  +0.0000     0.9805      0.9792  -0.0013
+SP-CB                       0    0.9726     0.9726  +0.0000     0.9889      0.9889  +0.0000
+SP-AE                       0    0.9726     0.9726  +0.0000      0.967      0.9651  -0.0019
+SP-RF-tuned                 0    0.9726     0.9726  +0.0000     0.9805      0.9792  -0.0013
+SP-RF+synth                 1    0.9510     0.9437  -0.0073     0.9801      0.9699  -0.0102
+META                        0    0.9726     0.9726  +0.0000     0.9865      0.9865  +0.0000
+FUSE                        0    0.9730     0.9730  +0.0000      0.979      0.9815  +0.0025
+FUSE-C                      0    0.9726     0.9726  +0.0000     0.9791      0.9801  +0.0010
+FUSE-INV                    0    0.9726     0.9726  +0.0000     0.9789       0.982  +0.0031
+
+fail-closed F1 (files that a detector cannot read count as malicious)
+  ML           0.9333 -> 0.9189 (-0.0144)
+  CNN          0.9272 -> 0.9272 (+0.0000)
+  CNN@0.5      0.9272 -> 0.9272 (+0.0000)
+  SP-style     0.9333 -> 0.9333 (+0.0000)
+  SP-RF        0.9474 -> 0.9474 (+0.0000)
+  SP-CB        0.9474 -> 0.9474 (+0.0000)
+  SP-AE        0.9474 -> 0.9474 (+0.0000)
+  SP-RF-tuned  0.9474 -> 0.9474 (+0.0000)
+  SP-RF+synth  0.9262 -> 0.9189 (-0.0073)
+  META         0.9404 -> 0.9404 (+0.0000)
+  FUSE         0.9474 -> 0.9474 (+0.0000)
+  FUSE-C       0.9474 -> 0.9474 (+0.0000)
+  FUSE-INV     0.9474 -> 0.9474 (+0.0000)
+
+non-inferiority tests (margin as stored): one-sided 95 percent lower bound and verdict, first -> second
+  FUSE      vs SP-RF  f1           -0.0132 (non-inferior) -> -0.0132 (non-inferior)
+  FUSE      vs SP-RF  specificity  -0.0469 (not non-inferior) -> -0.0469 (not non-inferior)
+  FUSE      vs SP-CB  f1           -0.0132 (non-inferior) -> -0.0132 (non-inferior)
+  FUSE      vs SP-CB  specificity  -0.0469 (not non-inferior) -> -0.0469 (not non-inferior)
+  FUSE-INV  vs SP-RF  f1           +0.0000 (non-inferior) -> +0.0000 (non-inferior)
+  FUSE-INV  vs SP-RF  specificity  +0.0000 (non-inferior) -> +0.0000 (non-inferior)
+  FUSE-INV  vs SP-CB  f1           +0.0000 (non-inferior) -> +0.0000 (non-inferior)
+  FUSE-INV  vs SP-CB  specificity  +0.0000 (non-inferior) -> +0.0000 (non-inferior)
+  FUSE-C    vs SP-RF  f1           +0.0000 (non-inferior) -> +0.0000 (non-inferior)
+  FUSE-C    vs SP-RF  specificity  +0.0000 (non-inferior) -> +0.0000 (non-inferior)
+  FUSE-C    vs SP-CB  f1           +0.0000 (non-inferior) -> +0.0000 (non-inferior)
+  FUSE-C    vs SP-CB  specificity  +0.0000 (non-inferior) -> +0.0000 (non-inferior)
+  ML        vs SP-RF  f1           -0.0360 (not non-inferior) -> -0.0510 (not non-inferior)
+  ML        vs SP-RF  specificity  -0.0469 (not non-inferior) -> +0.0000 (non-inferior)
+  ML        vs SP-CB  f1           -0.0360 (not non-inferior) -> -0.0510 (not non-inferior)
+  ML        vs SP-CB  specificity  -0.0469 (not non-inferior) -> +0.0000 (non-inferior)
+  CNN       vs SP-RF  f1           -0.0364 (not non-inferior) -> -0.0472 (not non-inferior)
+  CNN       vs SP-RF  specificity  -0.0469 (not non-inferior) -> -0.0781 (not non-inferior)
+  CNN       vs SP-CB  f1           -0.0364 (not non-inferior) -> -0.0472 (not non-inferior)
+  CNN       vs SP-CB  specificity  -0.0469 (not non-inferior) -> -0.0781 (not non-inferior)

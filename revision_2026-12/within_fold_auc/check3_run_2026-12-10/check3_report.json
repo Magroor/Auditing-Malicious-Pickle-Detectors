@@ -1,0 +1,350 @@
+{
+ "what": "checks of CHECK_RULES_pinned_2026-12-07.md (rules 9 and 10, with rule 10a of CHECK_RULES_addendum_META_2026-12-09.md for META) on the pinned libraries, no AUC computed and no fold model scores a checkpoint",
+ "started_utc": "2026-12-10 18:39:11 UTC",
+ "tolerance": 1e-09,
+ "rules_sha256_lf": "db3c7e066bdcdfa61e7e097609d9412522c40746d09d3d5a0912368af740895d",
+ "env_note_sha256_lf": "e77323b3113707bb9b260de00ecc2cb2c1c9f51879a665f2a74b50db56789776",
+ "addendum_sha256_lf": "dee6a21c85ea73206f8dc727214ebbd5ee010d4a99b6b8ef3d2d54a26e299f46",
+ "script_sha256_lf": "52e09d5e1fe065a3a0e503bfcc2796d1ad5f274b5c61db002dca83e262c4a0c1",
+ "common_sha256_lf": "ffe9126cfaab521b4d5f82c4e52586ff836bc399bc1121583ac7791e0a4fdf8e",
+ "spcb_sha256_lf": "c8fe61d6c076d3e37821c67e7439264c2c7530cd5909543ee9ee8878cf7f4fb1",
+ "versions": {
+  "python": "3.10.0",
+  "numpy": "2.1.3",
+  "scipy": "1.15.3",
+  "scikit-learn": "1.6.1",
+  "catboost": "1.2.10"
+ },
+ "packages": {
+  "catboost==1.2.10": {
+   "wheel_tags": [
+    "cp310-cp310-win_amd64"
+   ],
+   "direct_url": false
+  },
+  "joblib==1.5.2": {
+   "wheel_tags": [
+    "py3-none-any"
+   ],
+   "direct_url": false
+  },
+  "numpy==2.1.3": {
+   "wheel_tags": [
+    "cp310-cp310-win_amd64"
+   ],
+   "direct_url": false
+  },
+  "pandas==2.3.2": {
+   "wheel_tags": [
+    "cp310-cp310-win_amd64"
+   ],
+   "direct_url": false
+  },
+  "pip==21.2.3": {
+   "wheel_tags": [
+    "py3-none-any"
+   ],
+   "direct_url": false
+  },
+  "python-dateutil==2.9.0.post0": {
+   "wheel_tags": [
+    "py2-none-any",
+    "py3-none-any"
+   ],
+   "direct_url": false
+  },
+  "pytz==2025.2": {
+   "wheel_tags": [
+    "py2-none-any",
+    "py3-none-any"
+   ],
+   "direct_url": false
+  },
+  "scikit-learn==1.6.1": {
+   "wheel_tags": [
+    "cp310-cp310-win_amd64"
+   ],
+   "direct_url": false
+  },
+  "scipy==1.15.3": {
+   "wheel_tags": [
+    "cp310-cp310-win_amd64"
+   ],
+   "direct_url": false
+  },
+  "setuptools==57.4.0": {
+   "wheel_tags": [
+    "py3-none-any"
+   ],
+   "direct_url": false
+  },
+  "six==1.17.0": {
+   "wheel_tags": [
+    "py2-none-any",
+    "py3-none-any"
+   ],
+   "direct_url": false
+  },
+  "threadpoolctl==3.6.0": {
+   "wheel_tags": [
+    "py3-none-any"
+   ],
+   "direct_url": false
+  },
+  "tzdata==2025.2": {
+   "wheel_tags": [
+    "py2-none-any",
+    "py3-none-any"
+   ],
+   "direct_url": false
+  }
+ },
+ "interpreter": {
+  "version": "3.10.0 (tags/v3.10.0:b494f59, Oct  4 2021, 19:00:18) [MSC v.1929 64 bit (AMD64)]",
+  "isolated": true,
+  "virtual_environment": true,
+  "venv_folder": "venv_pinned_2026-12-07",
+  "pyvenv_cfg": {
+   "include-system-site-packages": "false",
+   "version": "3.10.0"
+  },
+  "site_packages_in_venv": true,
+  "packages_in_venv": true
+ },
+ "unmet_requirements": [
+  "catboost==1.2.10 requires graphviz: missing",
+  "catboost==1.2.10 requires matplotlib: missing",
+  "catboost==1.2.10 requires plotly: missing"
+ ],
+ "unmet_requirements_accepted": [
+  "catboost==1.2.10 requires graphviz: missing",
+  "catboost==1.2.10 requires matplotlib: missing",
+  "catboost==1.2.10 requires plotly: missing"
+ ],
+ "platform": {
+  "platform": "Windows-10-10.0.26300-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "cpu_count": 8
+ },
+ "inputs": {
+  "second_run_cache": {
+   "features_cache.npz": "c29a0d6b0b9fe19e30a1ff580300051d3c5d3942e1c3c0a14937c750774db97c",
+   "file_meta.json": "a01ac09a8d619d102f3c0063fc27b1ed2e4d9ce8b65f2e7f288ff64fab87d2f2",
+   "fuse_cv_rep0.json": "69298f6d727fd69dd1570dc3b47fa64e41a14209ab5cc29b39b0f193a9cdec6c",
+   "fuse_cv_rep1.json": "2bbbd6b6c45c0489d45769d4e1c1cf6b9d4e9a11adc84ae9fb845577cd1a3578",
+   "fuse_cv_rep2.json": "dc572e7f5e42e77ea1d4688d9c83afa4454d95446cc26714e680e54bb2120ead",
+   "fuse_cv_rep3.json": "3b76fb12dc93363341944ba04366d2ca19a252edcc111d4f2d48624908b9623f",
+   "fuse_cv_rep4.json": "bda21d242fe42497c9cd23f9c68241df661b7be19f163d3fb5a2613bbf579c72"
+  },
+  "rule3_cache": {
+   "features_cache.npz": "16dc5cd0b812f6cc89088f38f9f29b8714df8366ebf158a65fa6231f383107c5",
+   "file_meta.json": "5dc1c3aa91cbe39c672c47b8084222c7473985fbb9e86a2a774285f2d28e8e08",
+   "external_official_scores.json": "c6fd4acd3814d75a1b7e0e6b2ad051ea051eedf2caa99a4024ee2076679043e4",
+   "external_benign_scaleup_scores.json": "0ed916081dbe793d76a174372919c8ed0a4811f58569bc353c3f1f63cd4836df"
+  },
+  "checkpoint_features": {
+   "files": 456,
+   "digest": "4dd93a315f7347ab8d610baf98626694813ff8490e8b1d69c9c94b72ad0e79fc"
+  }
+ },
+ "pass": {
+  "FUSE": true,
+  "FUSE-C": true,
+  "FUSE-INV": true,
+  "SP-RF": true,
+  "META": false,
+  "SP-CB": true
+ },
+ "rule9": {
+  "split": {
+   "unique": 886,
+   "dev": 747,
+   "dev_malicious": 254,
+   "locked": 139,
+   "manifest": "1aaa27a48abab0a0ca30b26a1ba829b43c0376d67580e865c19227b3c394c142"
+  },
+  "folds": {
+   "size_or_overlap_mismatches": 0,
+   "partition_errors": 0,
+   "stored_fold_f1_expected": 225,
+   "stored_fold_f1_checked": 225,
+   "f1_mismatches_from_stored_verdicts": 0,
+   "folds_without_f1_of_a_detector": 0
+  },
+  "compared_per_repetition": {
+   "FUSE": [
+    747,
+    747,
+    747,
+    747,
+    747
+   ],
+   "FUSE-C": [
+    747,
+    747,
+    747,
+    747,
+    747
+   ],
+   "FUSE-INV": [
+    747,
+    747,
+    747,
+    747,
+    747
+   ],
+   "SP-RF": [
+    747,
+    747,
+    747,
+    747,
+    747
+   ],
+   "META": [
+    747,
+    747,
+    747,
+    747,
+    747
+   ],
+   "SP-CB": [
+    747,
+    747,
+    747,
+    747,
+    747
+   ]
+  },
+  "nonfinite_folds": {
+   "FUSE": 0,
+   "FUSE-C": 0,
+   "FUSE-INV": 0,
+   "SP-RF": 0,
+   "META": 0,
+   "SP-CB": 0
+  },
+  "max_abs_diff": {
+   "FUSE": 1.1102230246251565e-16,
+   "FUSE-C": 1.1102230246251565e-16,
+   "FUSE-INV": 1.1102230246251565e-16,
+   "SP-RF": 2.220446049250313e-16,
+   "META": 0.008841844167165769,
+   "SP-CB": 3.469446951953614e-18
+  },
+  "errors": {
+   "FUSE": [],
+   "FUSE-C": [],
+   "FUSE-INV": [],
+   "SP-RF": [],
+   "META": [],
+   "SP-CB": []
+  }
+ },
+ "rule10": {
+  "split": {
+   "unique": 886,
+   "dev": 747,
+   "dev_malicious": 254,
+   "locked": 139,
+   "manifest": "1aaa27a48abab0a0ca30b26a1ba829b43c0376d67580e865c19227b3c394c142"
+  },
+  "errors": {
+   "FUSE": [],
+   "FUSE-C": [],
+   "FUSE-INV": [],
+   "SP-RF": [],
+   "META": [],
+   "SP-CB": []
+  },
+  "external_official_scores.json": {
+   "rows_with_scores": 166,
+   "missing_features": 0,
+   "max_abs_diff": {
+    "FUSE": 5.551115123125783e-17,
+    "FUSE-C": 1.1102230246251565e-16,
+    "FUSE-INV": 1.1102230246251565e-16,
+    "SP-RF": 2.220446049250313e-16,
+    "META": 0.0012505891941556602,
+    "SP-CB": 0.0
+   },
+   "finite": {
+    "FUSE": true,
+    "FUSE-C": true,
+    "FUSE-INV": true,
+    "SP-RF": true,
+    "META": true,
+    "SP-CB": true
+   },
+   "compared": {
+    "FUSE": 166,
+    "FUSE-C": 166,
+    "FUSE-INV": 166,
+    "SP-RF": 166,
+    "META": 166,
+    "SP-CB": 166
+   }
+  },
+  "external_benign_scaleup_scores.json": {
+   "rows_with_scores": 228,
+   "missing_features": 0,
+   "max_abs_diff": {
+    "FUSE": 5.551115123125783e-17,
+    "FUSE-C": 1.1102230246251565e-16,
+    "FUSE-INV": 1.1102230246251565e-16,
+    "SP-RF": 2.220446049250313e-16,
+    "META": 0.0018575139560097487,
+    "SP-CB": 0.0
+   },
+   "finite": {
+    "FUSE": true,
+    "FUSE-C": true,
+    "FUSE-INV": true,
+    "SP-RF": true,
+    "META": true,
+    "SP-CB": true
+   },
+   "compared": {
+    "FUSE": 228,
+    "FUSE-C": 228,
+    "FUSE-INV": 228,
+    "SP-RF": 228,
+    "META": 228,
+    "SP-CB": 228
+   }
+  },
+  "META_files_matched_rule10a": [],
+  "stored_files_cross_check": {
+   "shared_rows": 166,
+   "max_abs_diff": {
+    "FUSE": 0.0,
+    "FUSE-C": 0.0,
+    "FUSE-INV": 1.1102230246251565e-16,
+    "SP-RF": 1.1102230246251565e-16,
+    "META": 0.0007584431559041205,
+    "SP-CB": 0.0
+   },
+   "rows_over_2tol": {
+    "FUSE": 0,
+    "FUSE-C": 0,
+    "FUSE-INV": 0,
+    "SP-RF": 0,
+    "META": 158,
+    "SP-CB": 0
+   },
+   "rows_not_comparable": {
+    "FUSE": 0,
+    "FUSE-C": 0,
+    "FUSE-INV": 0,
+    "SP-RF": 0,
+    "META": 0,
+    "SP-CB": 0
+   }
+  }
+ },
+ "fails": [
+  "rule9:META",
+  "rule10:META:no_file_matches"
+ ],
+ "finished_utc": "2026-12-10 18:42:10 UTC"
+}

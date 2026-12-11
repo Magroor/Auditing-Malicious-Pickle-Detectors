@@ -1,0 +1,27 @@
+input app/experiments_v2/data/dev_reference.json sha256 c48cf26c83edd1fd4d12e4f997df32417a3d84b6cde68771dcebc63c4ccbb6b4
+input app/experiments_v2/results/cap_eval_64/v2_cap16__cap_eval_16.json sha256 f1c3f70194ca493da716cf6af3e5dc279442a85ce75e89b1f82e8de2b0ad8399
+input app/experiments_v2/results/fuse/v2/file_meta.json sha256 326ff1430087b17716eb47b348182169306647b0ad7ea622306d02997065eb98
+input app/experiments_v2/results/fuse/v2/fuse_cv_rep0.json sha256 d2c09e5701ff2b7bb6cdc8c6424aefc7385f7038107f5bed4dcb7666f7f0428c
+input app/experiments_v2/results/fuse_rerun/v2/file_meta.json sha256 a01ac09a8d619d102f3c0063fc27b1ed2e4d9ce8b65f2e7f288ff64fab87d2f2
+input app/experiments_v2/results/fuse_rerun/v2/fuse_cv_rep0.json sha256 69298f6d727fd69dd1570dc3b47fa64e41a14209ab5cc29b39b0f193a9cdec6c
+input verdicts/dev/cache_difference.csv sha256 c25df9b4b6e60062575fb3eea653bd15d005f5043bf3d89e602b0dc040e6a702
+747 development files in the reference order, labels of the control run equal to the reference labels (254 malicious)
+saved predictions (reference source results/fuse/v2 (file_meta.json, fuse_cv_rep0.json)) against the first run, verdicts that differ: FUSE 0, FUSE-INV 0, FUSE-C 0, SP-RF 0, SP-CB 0, META 0
+stored control check {'FUSE': False, 'SP-RF': True, 'SP-CB': True, 'META': True}, recomputed from the verdicts: the same
+
+verdicts of the control run that differ from the saved predictions and from each development run
+detector   vs saved  vs run 1  vs run 2  F1 control  F1 run 1  F1 run 2
+FUSE              9         9         0      0.9739    0.9551    0.9739
+FUSE-INV          0         0         0      0.9383    0.9383    0.9383
+FUSE-C           10        10         0      0.9448    0.9231    0.9448
+SP-RF             0         0         1      0.9489    0.9489    0.9467
+SP-CB             0         0         0      0.9467    0.9467    0.9467
+META              0         0         0      0.9520    0.9520    0.9520
+ML               --         0         6      0.9405    0.9405    0.9405
+CNN              --         0         8      0.9342    0.9342    0.9298
+
+FUSE: files on which the control run differs from the first run 9, files whose verdict changes between the two runs 9, same files True
+  malicious files missed by the first run and caught by the second and by the control run 9, benign files flagged by the first run only 0, other files 0
+  same files as the development rows with FUSE_pred_changed = 1 in cache_difference.csv (9) True
+FUSE-C: files on which the control run differs from the first run 10, files whose verdict changes between the two runs 10, same files True
+  malicious files missed by the first run and caught by the second and by the control run 9, benign files flagged by the first run only 1, other files 0

@@ -1,0 +1,123 @@
+{
+ "purpose": "Numbers-only extract of the first head-to-head record on 888 files (amendment log, 2026-10-03)",
+ "status": "exploratory, from a stored result",
+ "source_sha256": "0449c676b70a95aef84cd04b3d91b12b67937caa4a5fabe02147644d5f84c293",
+ "extract_rule": "File counts, the result table and the two run flags, unchanged. Thresholds, diagnostics, the F1 ranking and the verdict block are left out.",
+ "n_unique": 888,
+ "n_benign": 560,
+ "n_malicious": 328,
+ "table": {
+  "CNNv2@tuned": {
+   "TP": 301,
+   "FP": 10,
+   "TN": 550,
+   "FN": 27,
+   "precision": 0.9678,
+   "recall": 0.9177,
+   "f1": 0.9421,
+   "accuracy": 0.9583,
+   "specificity": 0.9821
+  },
+  "CNNv2@0.5": {
+   "TP": 303,
+   "FP": 10,
+   "TN": 550,
+   "FN": 25,
+   "precision": 0.9681,
+   "recall": 0.9238,
+   "f1": 0.9454,
+   "accuracy": 0.9606,
+   "specificity": 0.9821
+  },
+  "SafePickle-RF@tuned": {
+   "TP": 288,
+   "FP": 6,
+   "TN": 554,
+   "FN": 40,
+   "precision": 0.9796,
+   "recall": 0.878,
+   "f1": 0.926,
+   "accuracy": 0.9482,
+   "specificity": 0.9893
+  },
+  "SafePickle-RF@0.5": {
+   "TP": 291,
+   "FP": 7,
+   "TN": 553,
+   "FN": 37,
+   "precision": 0.9765,
+   "recall": 0.8872,
+   "f1": 0.9297,
+   "accuracy": 0.9505,
+   "specificity": 0.9875
+  },
+  "SafePickle-CB@tuned": {
+   "TP": 290,
+   "FP": 7,
+   "TN": 553,
+   "FN": 38,
+   "precision": 0.9764,
+   "recall": 0.8841,
+   "f1": 0.928,
+   "accuracy": 0.9493,
+   "specificity": 0.9875
+  },
+  "SafePickle-CB@0.5": {
+   "TP": 301,
+   "FP": 7,
+   "TN": 553,
+   "FN": 27,
+   "precision": 0.9773,
+   "recall": 0.9177,
+   "f1": 0.9465,
+   "accuracy": 0.9617,
+   "specificity": 0.9875
+  },
+  "picklescan": {
+   "TP": 204,
+   "FP": 473,
+   "TN": 87,
+   "FN": 124,
+   "precision": 0.3013,
+   "recall": 0.622,
+   "f1": 0.406,
+   "accuracy": 0.3277,
+   "specificity": 0.1554
+  },
+  "ModelScan": {
+   "TP": 0,
+   "FP": 0,
+   "TN": 560,
+   "FN": 328,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "accuracy": 0.6306,
+   "specificity": 1.0
+  },
+  "fickling": {
+   "TP": 306,
+   "FP": 469,
+   "TN": 91,
+   "FN": 22,
+   "precision": 0.3948,
+   "recall": 0.9329,
+   "f1": 0.5549,
+   "accuracy": 0.4471,
+   "specificity": 0.1625
+  },
+  "CNNv2+SafePickle-CB@0.5": {
+   "TP": 308,
+   "FP": 9,
+   "TN": 551,
+   "FN": 20,
+   "precision": 0.9716,
+   "recall": 0.939,
+   "f1": 0.955,
+   "accuracy": 0.9673,
+   "specificity": 0.9839
+  }
+ },
+ "modelscan_ran": true,
+ "fickling_ran": true
+}

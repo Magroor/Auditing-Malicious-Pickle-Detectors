@@ -25,7 +25,6 @@ keywords:
 preferred-citation:
   type: article
   title: "Auditing Malicious-Pickle Detectors: Benchmark Contamination, External False Positives and a Provably Invariant Canonical Form"
-  journal: "Journal of Information Security and Applications"
   year: 2026
   authors:
     - family-names: Aun

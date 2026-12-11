@@ -1,0 +1,6 @@
+file_meta file_meta.json               sha256 5dc1c3aa91cbe39c
+split     stage2_split.json            sha256 445fbf0217ffb4fc
+locked    locked_test_manifest.json    sha256 9f4f3d972dc7bb3f
+development files 747 benign 493 malicious 254
+bare pickles <= 4 KiB, malicious: development 183, all unique 236
+bare pickles <= 4 KiB, benign: development 1, all unique 1

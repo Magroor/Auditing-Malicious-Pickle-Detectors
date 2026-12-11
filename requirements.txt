@@ -1,11 +1,15 @@
-# Pins below are the versions recorded in manifests/run_info.json (the machine that produced the verdicts).
+# scikit-learn, XGBoost, CatBoost and NumPy are pinned at the versions in manifests/run_info.json. PyTorch is pinned
+# at 2.11.0, the version in every other stored run record, while run_info.json gives 2.9.0+cpu. Only the sessions
+# that ran the cross-validation script wrote a run record. See "Library versions" in README.md.
+# Every pin installs on Python 3.12 only (XGBoost 3.4.1 needs 3.12 or later, ModelScan 0.8.8 below 3.13).
 scikit-learn==1.6.1
 xgboost==3.4.1
 catboost==1.2.10
 numpy==2.1.3
-# torch 2.9.0 CPU wheel: install with  pip install -r requirements.txt  (the extra index serves the +cpu build)
+# torch 2.11.0. On Linux and Windows the extra index serves the CPU build (2.11.0+cpu). macOS wheels carry no
+# build tag, so the same line installs 2.11.0 there.
 --extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.9.0+cpu
+torch==2.11.0
 
 # Imported by the shipped code; versions were not recorded in run_info.json, so they are not pinned.
 scipy
@@ -14,9 +18,11 @@ joblib
 requests
 huggingface_hub
 pytest
-# Optional baselines used by picklescan_ml/rules.py and experiments_v2/scanner_fp_diagnosis.py
-picklescan
-modelscan
-fickling
-# Optional demo UI (app/app.py)
+# Optional baselines used by app/picklescan_ml/rules.py. picklescan and fickling at the versions that the stored
+# scanner run recorded. ModelScan at its latest release, for Python below 3.13 only, since no ModelScan release
+# supports Python 3.13 (see README.md).
+picklescan==1.0.5
+fickling==0.1.12
+modelscan==0.8.8; python_version < "3.13"
+# Optional demo UI (not part of this release)
 streamlit

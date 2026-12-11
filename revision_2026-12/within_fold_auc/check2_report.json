@@ -1,0 +1,84 @@
+{
+ "what": "checks of CHECK_RULES_addendum_2026-12-06.md (rules 5 to 8), no AUC computed",
+ "rules_sha256": "780fefd64a92b8df9507d02ba31656c19d34acc3d66a9bf5f3c179662cb7ec2d",
+ "versions": {
+  "python": "3.10.0",
+  "sklearn": "1.7.2",
+  "numpy": "2.2.6"
+ },
+ "inputs": {
+  "zip2": {
+   "features_cache.npz": "c29a0d6b0b9fe19e30a1ff580300051d3c5d3942e1c3c0a14937c750774db97c",
+   "file_meta.json": "a01ac09a8d619d102f3c0063fc27b1ed2e4d9ce8b65f2e7f288ff64fab87d2f2",
+   "fuse_cv_rep0.json": "69298f6d727fd69dd1570dc3b47fa64e41a14209ab5cc29b39b0f193a9cdec6c",
+   "fuse_cv_rep1.json": "2bbbd6b6c45c0489d45769d4e1c1cf6b9d4e9a11adc84ae9fb845577cd1a3578",
+   "fuse_cv_rep2.json": "dc572e7f5e42e77ea1d4688d9c83afa4454d95446cc26714e680e54bb2120ead",
+   "fuse_cv_rep3.json": "3b76fb12dc93363341944ba04366d2ca19a252edcc111d4f2d48624908b9623f",
+   "fuse_cv_rep4.json": "bda21d242fe42497c9cd23f9c68241df661b7be19f163d3fb5a2613bbf579c72"
+  },
+  "checked": {
+   "features_cache.npz": "16dc5cd0b812f6cc89088f38f9f29b8714df8366ebf158a65fa6231f383107c5",
+   "file_meta.json": "5dc1c3aa91cbe39c672c47b8084222c7473985fbb9e86a2a774285f2d28e8e08"
+  },
+  "zip1": {
+   "features_cache.npz": "e0002f564207d58e0c162c36da0c4fe38a60b2cfbb4269c9b9a3d8f13835b84b",
+   "file_meta.json": "326ff1430087b17716eb47b348182169306647b0ad7ea622306d02997065eb98",
+   "external_official_benign.json": "0f600216f0abeba299c7ae707a131f55c528aa367312f3452b106dc6ada7bf46"
+  },
+  "released_external_official_benign": "7416fa347a667554cae56544039ea6891a554319f5eb4a81dbbb21ca63611288"
+ },
+ "rule5_split": {
+  "unique": 886,
+  "dev": 747,
+  "dev_malicious": 254,
+  "locked": 139,
+  "manifest": "1aaa27a48abab0a0ca30b26a1ba829b43c0376d67580e865c19227b3c394c142"
+ },
+ "rule5_folds": {
+  "size_mismatches": 0,
+  "f1_mismatches_from_stored_verdicts": 0
+ },
+ "rule5_dev_max_abs_diff": {
+  "FUSE": 1.1102230246251565e-16,
+  "FUSE-C": 1.1102230246251565e-16,
+  "FUSE-INV": 1.1102230246251565e-16,
+  "SP-RF": 2.220446049250313e-16,
+  "META": 0.008841844167165769
+ },
+ "rule6": {
+  "X": true,
+  "S": true,
+  "C": true,
+  "R": true,
+  "Y": true,
+  "sem_stats": true,
+  "sem_seq_rows_differing": 0,
+  "file_meta_values_differing": 0,
+  "same_row_order": false
+ },
+ "rule8": {
+  "control: checked cache vs released verdicts": {
+   "files": 166,
+   "missing_features": 0,
+   "FUSE": 0,
+   "FUSE-C": 0,
+   "FUSE-INV": 0,
+   "SP-RF": 0,
+   "META": 0
+  },
+  "zip1 cache vs 10 Oct verdicts": {
+   "files": 166,
+   "missing_features": 0,
+   "FUSE": 0,
+   "FUSE-C": 0,
+   "FUSE-INV": 0,
+   "SP-RF": 0,
+   "META": 1
+  }
+ },
+ "rule8_control_ok": true,
+ "rule8_verdict": "the 10 Oct scoring trained on the first feature cache",
+ "fails": [],
+ "pass_rules_5_and_6": true,
+ "minutes": 4.8
+}
